@@ -1,0 +1,27 @@
+{
+  "name": "moj-dev-doc",
+  "version": "0.1.0",
+  "private": true,
+  "description": "WYK Maths Team (MOJ) 文档站：用户手册与开发文档",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "docs:dev": "vuepress dev src",
+    "docs:sitemap": "node scripts/generate-sitemap.mjs",
+    "docs:build": "npm run docs:sitemap && vuepress build src",
+    "docs:clean-dev": "vuepress dev src --clean-cache"
+  },
+  "devDependencies": {
+    "@vuepress/bundler-vite": "2.0.0-rc.33",
+    "@vuepress/plugin-slimsearch": "2.0.0-rc.144",
+    "katex": "^0.19.4",
+    "sass-embedded": "^1.108.2",
+    "sass-loader": "^17.1.1",
+    "vue": "^3.5.48",
+    "vuepress": "2.0.0-rc.33",
+    "vuepress-theme-hope": "2.0.0-rc.112"
+  }
+}

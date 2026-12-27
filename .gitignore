@@ -1,0 +1,11 @@
+node_modules/
+src/.vuepress/.cache/
+src/.vuepress/.temp/
+src/.vuepress/dist/
+src/.vuepress/public/sitemap.xml
+.idea/
+.vscode/
+.DS_Store
+*.local
+.env
+.env.*
