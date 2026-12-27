@@ -1,60 +1,60 @@
 ---
-title: PK 对战
+title: Player-vs-Player (PK)
 icon: handshake
 order: 6
-description: 3 题 30 分钟的双方对局：下注、作答、结算与结果页。
+description: A three-problem, 30-minute head-to-head match — stakes, answering, settlement, and results.
 ---
 
-# PK 对战
+# Player-vs-Player (PK)
 
-PK 是双方各下注 Token、在 **30 分钟**内比 **3 道公开题**的对局——比的不是做完，而是做得早。
+PK is a match where both players stake tokens and race over **3 public problems** in **30 minutes**. It is not about solving everything; it is about solving early.
 
-## 发起挑战
+## Sending a challenge
 
-- 打开对方的主页，点 **Invite**。
-- 输入下注额（最低 **10,000**）；金额立即扣除并放入奖池。
-- 对方拒绝、你取消，或邀请 **10 分钟**后过期，下注原样退回。
-- 你发出的挑战可在 `/pk-bet-challenges` 查看和取消。
+- Open another user's profile and press **Invite**.
+- Enter a stake (minimum **10,000**). The amount is deducted immediately and held in the pool.
+- If the opponent declines, you cancel, or the invitation expires after **10 minutes**, the stake is refunded exactly as it was taken.
+- Outgoing challenges can be viewed and cancelled at `/pk-bet-challenges`.
 
-## 接受挑战
+## Accepting a challenge
 
-- 收到挑战时，任意页面角落会弹出带下注额的提示（可在设置里关闭）。
-- 接受时扣除同等下注额；双方都必须足额支付，否则对局无法开始。
+- An incoming challenge appears as a notification in the corner of any page, showing the stake (you can turn this off in settings).
+- Accepting deducts the same stake; both players must cover it in full, or the match cannot start.
 
-## 对局规则
+## Match rules
 
-| 规则 | 值 |
+| Rule | Value |
 |---|---|
-| 时长 | 30 分钟 |
-| 题目 | 3 道公开题，按双方 Rating 加权平均对应的难度抽取，目标难度上限为 5 |
-| 排除 | 任意一方已解出的题 |
-| 手续费 | 结算前从奖池扣 1%（向下取整到整数 Token） |
-| 单题得分 | `round((1.5 + 3 × (1 − T/1800)^1.5) × 难度² × S)`，`T` 为该题最后一次判题记录的秒数，`S` 为得分（AC 100、WA 0、部分分 1–99） |
-| 计分尝试 | 每题**最后一次**判题记录（AC、WA、部分分或违规）；之后的错误答案会替换先前正确结果。System Error 与 Pending 不会抹掉上一条结果 |
-| 胜负 | 三题总分高者胜 |
+| Duration | 30 minutes |
+| Problems | 3 public problems drawn near the difficulty implied by the weighted average rating; target difficulty is capped at 5 |
+| Excluded | Any problem either player has already solved |
+| Fee | 1% of the pool is taken before settlement (rounded down to whole tokens) |
+| Problem score | `round((1.5 + 3 × (1 − T/1800)^1.5) × difficulty² × S)`, where `T` is the second of your last recorded verdict and `S` is its score (AC 100, WA 0, partial 1–99) |
+| Which attempt counts | Your **last** recorded verdict per problem (AC, WA, partial, or violation); a later wrong answer replaces an earlier correct one. System errors and Pending manual marking do not erase a previous verdict |
+| Winner | Higher total score across the three problems |
 
-## 在房间里作答
+## Answering during a match
 
-- 房间只显示颜色块，不显示题面；点色块会在新标签页打开 `/problems/<id>`。
-- 窗口期内你在题目页的每次提交都会自动计入。
-- 色块含义：**红**＝已尝试 0 分，可重试；**琥珀**＝部分分；**绿**＝该题满分；**灰**＝未尝试。
+- The room shows only colour blocks, not statements. Click a block to open `/problems/<id>` in a new tab.
+- Every submission you make during the window is counted automatically.
+- Block colours: **red** = attempted, scored 0 (retry allowed); **amber** = partial credit; **green** = full credit on that problem; **grey** = not attempted.
 
-## 提前结束
+## Finishing early
 
-- 任意一方可按 **Announce finish**；对方会看到你已就绪。
-- 双方都按下后，对局立即按当前提交结算。再按一次可撤回就绪。
+- Either player may press **Announce finish**; the opponent sees that you are ready.
+- When **both** press it, the match ends immediately and settles on the submissions made so far. Pressing again withdraws your readiness.
 
-## 结算
+## Settlement
 
-- 奖池（两边下注减去 1% 手续费）按得分比例分配，并在低分方永久（`global`）Token 更少时给予补贴。
-- 低分方得到 `prize × share × F`，高分方拿剩余（保证非负）；`F` 在 1 到 1.25 之间，随双方永久余额差距增大。每日额度不参与下注与补贴计算。
-- 得分相同为平局：不判胜者，但按 50/50 得分比例执行同一分配规则。
-- 每局都会生成永久结果页 `/pk-bet-result?id=…`，展示双方每题尝试、时间、权重与奖金，不会过期。
+- The pool (both stakes minus the 1% fee) is paid out by score share, with a subsidy for the lower-scoring side when it has fewer permanent (`global`) tokens.
+- The lower-scoring side receives `prize × share × F`, and the higher-scoring side receives the remainder (always non-negative); `F` is between 1 and 1.25, rising as the permanent-balance gap widens. Daily quota is ignored for staking and subsidies.
+- A score tie is a draw: neither player is marked the winner, but the same payout rule applies with a 50/50 score share.
+- Every match produces a permanent result page at `/pk-bet-result?id=…` showing both players' per-problem attempts, times, weights, and payouts. It does not expire.
 
-::: tip 提示
+::: tip
 
-房间里的「点色块去题目页作答」是规则的一部分：提交必须在真实题目页完成。
+Opening the problem page from a colour block is part of the rules: submissions must be made on the real problem page.
 
 :::
 
-相关阅读：[Token 经济](/user/tokens.html)、[判题与状态](/user/judging.html)。
+Related: [Tokens](/user/tokens.html), [Judging & Verdicts](/user/judging.html).

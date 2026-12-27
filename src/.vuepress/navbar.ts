@@ -1,8 +1,8 @@
 import { navbar } from "vuepress-theme-hope";
 
 export default navbar([
-  { text: "主页", icon: "house", link: "/" },
-  { text: "快速上手", icon: "lightbulb", link: "/guide/" },
-  { text: "用户手册", icon: "book", link: "/user/" },
-  { text: "开发文档", icon: "code", link: "/dev/" },
+  { text: "Home", icon: "house", link: "/" },
+  { text: "Getting Started", icon: "lightbulb", link: "/guide/" },
+  { text: "User Guide", icon: "book", link: "/user/" },
+  { text: "Developer Docs", icon: "code", link: "/dev/" },
 ]);

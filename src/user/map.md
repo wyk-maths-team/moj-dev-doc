@@ -1,32 +1,32 @@
 ---
-title: 学习地图
+title: Game Map
 icon: map
 order: 8
-description: 游戏化学习地图的能量、题珠、每日任务、商店与宝箱。
+description: The gamified map — energy, problem nodes, daily quests, the shop, and chests.
 ---
 
-# 学习地图
+# Game Map
 
-**Game Map**（`/map`）把题目组织成一张游戏化地图：点击题珠进入对应题目，用能量推进。
+**Game Map** (`/map`) organises problems into a game-like map: click a problem node to open the problem, and spend energy to progress.
 
-## 能量与题珠
+## Energy and problem nodes
 
-- 普通题消耗 **1** 能量；魔王（gate 源）题消耗 **3** 能量。
-- 能量不足 4 点时点击题珠，会直接弹出能量购买面板。
-- 每日任务会发放免费能量与 Token。
+- A normal problem costs **1** energy; a boss (gate source) problem costs **3**.
+- When you have fewer than 4 energy, clicking a problem node opens the energy purchase panel.
+- Daily quests grant free energy and tokens.
 
-## 商店、通行证与宝箱
+## Shop, pass, and chests
 
-- 商店可购买能量与道具；购买、能量购买、每日任务领取都由服务端原子扣款，避免并发双花。
-- 宝箱用确定性 `_id` 占坑，不能重复领取。
-- 地图数据由 `/api/game-db` 提供（能量、任务、商店、通行证、宝箱等）。
+- The shop sells energy and items. Purchases, energy buys, and daily quest claims use atomic server-side updates to prevent double spending.
+- Chests use deterministic `_id` reservations so they cannot be claimed twice.
+- Map data is served by `/api/game-db` (energy, quests, shop, pass, chests, and so on).
 
-## 管理员
+## For administrators
 
-地图管理员通过 `map-admin.html` 编辑，`map-preview.html` 预览图层。
+Map editors use `map-admin.html` to edit the map and `map-preview.html` to preview layers.
 
-::: tip 模板占位
+::: tip To be added
 
-本页是用法骨架；具体关卡、地图机制与图例待补充。
+This page is a usage skeleton; specific stages, map mechanics, and legend details will be added later.
 
 :::

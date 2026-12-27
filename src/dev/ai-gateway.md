@@ -1,13 +1,13 @@
 ---
-title: AI 网关
+title: AI Gateway
 icon: network-wired
 order: 8
-description: /ai 下的 DeepSeek 兼容接口：转发路径、鉴权、流式与用量统计。
+description: The /ai DeepSeek-compatible endpoint — path forwarding, auth, streaming, and usage accounting.
 ---
 
-# AI 网关
+# AI Gateway
 
-MOJ 在 `/ai` 下提供一个带鉴权、兼容 DeepSeek 的转发接口。
+MOJ exposes an authenticated, DeepSeek-compatible passthrough under `/ai`.
 
 ## Base URL
 
@@ -15,9 +15,9 @@ MOJ 在 `/ai` 下提供一个带鉴权、兼容 DeepSeek 的转发接口。
 https://moj.wyk.edu.hk/ai
 ```
 
-把它作为 OpenAI 客户端 / harness 的 `baseURL`，API key 填网关访问密钥。
+Use it as the `baseURL` of an OpenAI client or harness, with the gateway access key as the API key.
 
-| 客户端请求 | 转发到上游 |
+| Client request | Forwarded upstream |
 |---|---|
 | `POST /ai/chat/completions` | `POST https://api.deepseek.com/chat/completions` |
 | `POST /ai/v1/chat/completions` | `POST https://api.deepseek.com/v1/chat/completions` |
@@ -25,37 +25,37 @@ https://moj.wyk.edu.hk/ai
 | `GET /ai/models` | `GET https://api.deepseek.com/models` |
 | `GET /ai/user/balance` | `GET https://api.deepseek.com/user/balance` |
 
-所有方法、路径、query 与状态码原样透传，上游响应头与响应体字节原样返回；上游主机由服务端配置固定，路径不能把请求重定向到别的主机。
+All methods, paths, query strings, and status codes pass through unchanged, and upstream headers and body bytes are returned as-is. The upstream host is fixed by server configuration, so paths cannot redirect requests to another host.
 
-## 鉴权
+## Authentication
 
-客户端使用服务端环境变量 `WYK_MATHS_API` 作为 API key：
+Clients use the server environment variable `WYK_MATHS_API` as the API key:
 
 ```http
 Authorization: Bearer <WYK_MATHS_API>
 ```
 
-`x-api-key` 也接受。网关以常量时间比较密钥；缺失或错误返回 HTTP 401 与 OpenAI 风格的 `error` 对象，不会触达 DeepSeek。
+`x-api-key` is also accepted. The gateway compares keys in constant time; a missing or wrong key returns HTTP 401 with an OpenAI-style `error` object and never reaches DeepSeek.
 
-网关自己用仅服务端可见的 `DEEPSEEK_API_KEY` 调用上游，上游密钥不会转发给客户端。
+The gateway calls upstream with the server-only `DEEPSEEK_API_KEY`. The upstream key is never forwarded to clients.
 
-## 流式
+## Streaming
 
-`"stream": true` 的聊天请求按 SSE 字节流转发；网关会强制上游 `stream_options.include_usage = true`，让最后一块带官方格式的用量，供计费统计。客户端照常收到 `data: ...` 分块与 `data: [DONE]`。
+Chat requests with `"stream": true` are relayed as SSE bytes; the gateway forces `stream_options.include_usage = true` upstream so the final chunk carries official-format usage for metering. Clients still receive normal `data: ...` chunks and the final `data: [DONE]`.
 
-## 用量统计
+## Usage accounting
 
-所有计量用量累加在 MongoDB 的一个元数据文档里：
+All metered usage accumulates in one MongoDB metadata document:
 
 ```text
-database:    MONGODB_DB（默认 wyk_math）
+database:    MONGODB_DB (default: wyk_math)
 collection:  metadata
 _id:         "aiProxyUsage"
 ```
 
-每次完成的上游响应用一次原子 `$inc` + upsert 更新，不做读改写，因此并发不会丢 token 数。
+Every completed upstream response updates it with one atomic `$inc` plus upsert, with no read-modify-write, so concurrent requests cannot lose token counts.
 
-## 示例
+## Example
 
 ```bash
 curl https://moj.wyk.edu.hk/ai/chat/completions \
@@ -68,4 +68,4 @@ curl https://moj.wyk.edu.hk/ai/chat/completions \
   }'
 ```
 
-完整原文见主仓库 [docs/AI-API.md](https://github.com/wyk-maths-team/source-code/blob/main/docs/AI-API.md)。
+See the full original document at [docs/AI-API.md](https://github.com/wyk-maths-team/source-code/blob/main/docs/AI-API.md).

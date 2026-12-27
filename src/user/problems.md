@@ -1,61 +1,61 @@
 ---
-title: 题库与提交
+title: Problems & Submission
 icon: book-open
 order: 2
-description: 三种提交方式、题目类型、难度、标签、收藏与相似题目。
+description: Submission modes, problem types, difficulty, tags, bookmarks, and similar problems.
 ---
 
-# 题库与提交
+# Problems & Submission
 
-所有题目都在 **Problems** 标签下。点进题目即可看到题面并提交。每道题有唯一 ID，但 ID 可能变化或消失，不要把它当作永久标识。
+All problems are in the **Problems** tab. Open a problem to see its statement and submit. Every problem has a unique ID, but IDs may change or disappear, so do not treat them as permanent identifiers.
 
-## 三种提交方式
+## Three submission modes
 
-### Text submit（文本）
+### Text submit
 
-- 提交什么就以预览区内容为准。
-- 输入区支持算式并会先求值：`1/2` → `0.5`，`sqrt(25)` → `5`，`sin(pi/6)` → `0.5`，更多符号见 MathJS。
-- 部分题目有自己的格式要求，可能需要输入 `X+1` 这类字符串。
-- 即时判题，结果可能是 Accepted、Wrong Answer、Partial Score 或 System Error。
-- 答案上限 **500 字符**；每个账号 **每分钟 10 次**提交（防误触，不是惩罚）。
+- What you see in the preview is what gets submitted.
+- The input box evaluates expressions: `1/2` becomes `0.5`, `sqrt(25)` becomes `5`, and `sin(pi/6)` becomes `0.5`. See MathJS for more symbols.
+- Some problems have their own format requirements and may expect strings such as `X+1`.
+- Judging is instant; the verdict is Accepted, Wrong Answer, Partial Score, or System Error.
+- Answers are capped at **500 characters**. Submissions are rate-limited to **10 per minute** per account (a guard against double-clicks, not a penalty).
 
-### Image submit（图片，AI 批改）
+### Image submit (AI)
 
-- 最多上传 **1 张**手写过程图片；提交前可以替换或移除。
-- 一般等 **10–30 秒**拿到评语；服务端硬超时约 8 分钟，排队只会变慢，不会直接失败。
-- 结果与文本类似；图片无法辨认时提交会停在 **Pending**，而不是被评分。
+- You may upload **at most 1 image** of your handwritten work; you can replace or remove it before submitting.
+- Comments usually arrive after **10–30 seconds**. The hard server timeout is about 8 minutes, so a slow queue delays rather than fails.
+- Results are similar to text submissions. If the image is unreadable, the submission stays **Pending** instead of being scored.
 
-### Steps submit（步骤，AI 批改）
+### Steps submit (AI)
 
-- 直接写解答步骤（不要求 LaTeX），上限 **10,000 字符**。
-- 结果同样可能是 Accepted、Wrong Answer、Partial Score。
-- **消耗 Token**：价格为 `难度 × 3,000`，见 [Token 经济](/user/tokens.html)。
-- 遇到 AI 报错可重试；同一题反复失败通常说明题目本身不一致，请 [报告](#报告问题) 给管理员。
+- Write your solution steps directly; LaTeX is not required. The limit is **10,000 characters**.
+- The result is also Accepted, Wrong Answer, or Partial Score.
+- This mode **costs tokens**: `difficulty × 3,000`. See [Tokens](/user/tokens.html).
+- If you get an AI error, retry. Repeated failures on the same problem usually mean the problem itself is inconsistent; report it to an administrator (see [Reporting problems](#reporting-problems)).
 
-::: warning 关于 AI 提交
+::: warning About AI submissions
 
-不要提交纯 AI 生成的解答；只有在自己的过程太乱、AI 难以辨认时，才可以用 AI 帮忙整理。
+Do not submit purely AI-generated solutions. Only use AI to tidy up your own work when it is too messy for the grader to read clearly.
 
 :::
 
-## 题目类型
+## Problem types
 
-### 数值题
+### Numeric
 
-参考答案是数字，比较采用绝对误差 `1e-6`。`29`、`3.14159`、`-0.25` 都是合法格式；输入 `1/2` 或 `pi` 也可以，因为输入区会先求值。
+The reference answer is a number. Comparison uses an absolute tolerance of `1e-6`. Accepted formats include `29`, `3.14159`, and `-0.25`; `1/2` or `pi` also work because the input box evaluates them first.
 
-### 自定义逻辑题
+### Custom logic
 
-题目自带一个小判题函数，用于答案不能化成一个数的情况：集合、有序对、符号表达式或多种等价形式。这类题通常有改造过的提交区，或在题面里写明特殊要求。
+The problem carries a small judging function for answers that cannot be reduced to one number: sets, ordered pairs, symbolic expressions, or several equivalent forms. These problems usually have a modified submit box or explicit instructions in the statement.
 
-### 难度、标签、收藏
+### Difficulty, tags, and bookmarks
 
-- 难度以 `Lv.N` 连续数显示，范围约 `Lv.1.00` – `Lv.9.00+`；`Lv.∞` 表示未定难度（通常是系统测试题）。
-- 可在 **Settings** 隐藏难度徽章。
-- 每道题可带任意标签（Algebra、Geometry、NumberTheory、Combinatorics 等）；在题目列表用标签筛选。
-- 点 **Similar** 可看到最多 15 道标签重合最多的题（先比标签重合，再比难度接近）。
-- 给题目加星即收藏，收藏列表在 `/problems/bookmarked`。
+- Difficulty is shown as a continuous `Lv.N` badge, roughly `Lv.1.00` to `Lv.9.00+`; `Lv.∞` means no difficulty has been assigned (usually system test problems).
+- You can hide the difficulty badge in **Settings**.
+- Problems can carry arbitrary tags (Algebra, Geometry, NumberTheory, Combinatorics, and finer ones); filter by tag in the problem list.
+- Click **Similar** to see up to 15 problems sharing the most tags, ranked by tag overlap first and difficulty proximity second.
+- Star a problem to bookmark it. Bookmarks are listed at `/problems/bookmarked`.
 
-## 报告问题
+## Reporting problems
 
-题面错误、判题链异常或答案明显是数字却得到 System Error，请使用题目页的 **Report** 按钮；报告会带上你的用户名进入管理员队列。
+For a wrong statement, a broken judging chain, or a System Error on an answer that is clearly a number, use the **Report** button on the problem page. The report reaches the admin queue with your username attached.

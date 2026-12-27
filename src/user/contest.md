@@ -1,36 +1,36 @@
 ---
-title: 比赛
+title: Contests
 icon: trophy
 order: 5
-description: 比赛报名、计分、罚时、同分判定与赛后结果。
+description: Contest enrolment, scoring, penalties, tie-breaking, and results.
 ---
 
-# 比赛
+# Contests
 
-## 报名
+## Enrolment
 
-- 比赛进行期间可以随时加入。
-- 开赛前可以自行退出；开赛后退出被禁用。
+- You can join at any time while a contest is running.
+- You may withdraw yourself before the start; withdrawal is disabled after it starts.
 
-## 计分
+## Scoring
 
-| 题目类型 | 计分方式 |
+| Problem type | Scoring |
 |---|---|
-| 数值题 | 首次 Accepted 得满分；此前每次错误尝试叠加 **10%** 罚分：100 → 90 → 81 → 72.9 → … |
-| 部分分题 | 保留你取得的最好分数 |
+| Numeric problems | Full marks on the first Accepted. Each wrong attempt before that applies a **10%** penalty: 100 → 90 → 81 → 72.9 → … |
+| Partial-score problems | Your best score is kept |
 
-## 同分判定
+## Tie-breaking
 
-1. 总分高者在前。
-2. 总分相同，则最后一次 Accepted 的提交时间更早者在前。
+1. Higher total score ranks first.
+2. If scores are tied, the earlier timestamp of the last Accepted submission ranks first.
 
-## 比赛期间与赛后
+## During and after a contest
 
-- 比赛页实时显示你的每题得分与状态，错误尝试按题记录并影响罚分。
-- 比赛结束后，完整排名与每题统计出现在结果页（`/contestresults`）。
+- The contest page shows your per-problem score and state live; wrong attempts are tracked per problem and drive the penalty.
+- After the contest ends, full standings and per-problem statistics appear on the results page (`/contestresults`).
 
-## 虚拟参赛
+## Virtual contests
 
-`/vc` 提供 Virtual Contest（虚拟参赛）模式：用现有题目模拟一次限时比赛，时间由自己安排，适合在正式比赛前练习节奏。
+`/vc` provides Virtual Contest mode: simulate a timed contest with existing problems at a time that suits you. It is useful for practising contest pacing before a real contest.
 
-相关阅读：[题库与提交](/user/problems.html)、[判题与状态](/user/judging.html)。
+Related: [Problems & Submission](/user/problems.html), [Judging & Verdicts](/user/judging.html).

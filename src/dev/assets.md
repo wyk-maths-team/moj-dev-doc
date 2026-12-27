@@ -1,49 +1,49 @@
 ---
-title: 静态资源版本化
+title: Asset Versioning
 icon: fingerprint
 order: 6
-description: /assets/** 的不可变缓存、按内容 hash 注入版本与两段 bundle。
+description: Immutable caching under /assets/**, content-hash injection, and the two-part bundle.
 ---
 
-# 静态资源版本化
+# Asset Versioning
 
-## 为什么需要版本号
+## Why versions are required
 
-`vercel.json` 对 `/assets/**` 设置了 `Cache-Control: immutable, max-age=31536000`。任何 JS/CSS 改动都必须改变 URL（或加内容 hash），否则用户会长期拿到旧版本。
+`vercel.json` sets `Cache-Control: immutable, max-age=31536000` for `/assets/**`. Every JS/CSS change must therefore change its URL (or add a content hash), or users keep receiving the old version.
 
-## 现行机制（按内容 hash 注入）
+## Current mechanism (content-hash injection)
 
-源码 HTML **不再**手写 `?v=` / `window.__BUILD_V`；版本由构建时注入：
+Source HTML **no longer** hand-writes `?v=` or `window.__BUILD_V`; versions are injected at build time:
 
-| 命令 | 作用 |
+| Command | Effect |
 |---|---|
-| `npm run version:assets` | 重新计算每个 JS/CSS 的 8 位 SHA-256，写入清单 `lib/asset-versions.js`（含 `BUILD_VERSION`） |
-| `npm run check:versions` | 校验清单是否过期，并确认源 HTML 没有残留 `?v=` / `__BUILD_V` |
-| `npm run build` | 部署构建：运行 `scripts/version-assets.mjs --in-place`，把 hash map 注入 `bundle-loader.js` 并重写部署工作区 HTML 的引用（不改源文件） |
+| `npm run version:assets` | Recomputes an 8-character SHA-256 for every JS/CSS file and writes the manifest `lib/asset-versions.js` (including `BUILD_VERSION`) |
+| `npm run check:versions` | Verifies the manifest is fresh and that source HTML contains no leftover `?v=` / `__BUILD_V` |
+| `npm run build` | Deployment build: runs `scripts/version-assets.mjs --in-place`, injects the hash map into `bundle-loader.js`, and rewrites HTML references in the deployment workspace (source files are untouched) |
 
-> 旧路径 `tools/version-assets.mjs` 只是转发到 `scripts/version-assets.mjs` 的薄包装。
+> The old `tools/version-assets.mjs` path is only a thin wrapper that forwards to `scripts/version-assets.mjs`.
 
-## 两段 bundle
+## Two-part bundle
 
-- `node tools/build-bundle.mjs` 生成 head / body 两个共享包。
-- 修改共享脚本后，保持 `tools/build-bundle.mjs` 的 `PARTS` 与 `assets/js/bundle-loader.js` 的 `LISTS` 同步，并运行 `node tools/check-bundle-lists.mjs`。
-- 两段为何不能合并，见[前端约定](/dev/frontend.html)。
+- `node tools/build-bundle.mjs` generates the head and body shared bundles.
+- After changing shared scripts, keep `PARTS` in `tools/build-bundle.mjs` in sync with `LISTS` in `assets/js/bundle-loader.js` and run `node tools/check-bundle-lists.mjs`.
+- For why the two parts cannot be merged, see [Frontend Conventions](/dev/frontend.html).
 
-## 自动检查
+## Automation
 
-`.githooks/pre-commit` 先跑全仓语法闸门；当 `assets/` 或 HTML 变更且版本清单过期时刷新清单并检查。提交前建议手动再跑一次：
+`.githooks/pre-commit` first runs the full-repository syntax gate; when `assets/` or HTML changes and the manifest is stale, it refreshes and checks it. Before committing, you can also run:
 
 ```bash
 npm run check:versions
 npm run check:syntax
 ```
 
-## 资源发布到 jsDelivr
+## Asset publishing with jsDelivr
 
-题目表述与配图等大资源不在主仓库，而通过 `wyk-math-team/static` 发布并由 jsDelivr 提供：
+Large assets such as statements and figures are not stored in the main repository; they are published through `wyk-math-team/static` and served by jsDelivr:
 
 ```text
 https://cdn.jsdelivr.net/gh/wyk-math-team/static@main/...
 ```
 
-相关阅读：[前端约定](/dev/frontend.html)、[部署](/guide/deploy.html)。
+Related: [Frontend Conventions](/dev/frontend.html), [Deployment](/guide/deploy.html).

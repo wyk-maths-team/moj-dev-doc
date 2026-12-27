@@ -1,44 +1,44 @@
 ---
-title: 判题与状态
+title: Judging & Verdicts
 icon: scale-balanced
 order: 3
-description: 各判题结果的含义、题目状态与常见错误处理。
+description: The meaning of each verdict, problem states, and common error cases.
 ---
 
-# 判题与状态
+# Judging & Verdicts
 
-## 判题结果
+## Verdicts
 
-| 结果 | 含义 |
+| Verdict | Meaning |
 |---|---|
-| **Accepted** | 满分；题目状态变为 `passed`，之后永久保持 |
-| **Partial Score** | 只来自自定义逻辑或 AI 批改，分数 1–99；点结果可看分解 |
-| **Wrong Answer** | 答案错误；题目状态变为 `failed`，之后的 Accepted 会覆盖它 |
-| **Pending** | 图片提交仍在等待人工/模型确认（例如图片无法辨认） |
-| **System Error** | 我方配置问题（参考答案非数值、判题超时等）；答案格式不合法也可能触发。若答案明显是数字，请报告题目 |
+| **Accepted** | Full credit. The problem state becomes `passed` permanently. |
+| **Partial Score** | Only from custom-logic or AI-graded problems. A score between 1 and 99; click the verdict for the breakdown. |
+| **Wrong Answer** | Incorrect. The problem state becomes `failed`, which a later Accepted overwrites. |
+| **Pending** | An image submission is still waiting for manual/model confirmation (for example, an unreadable image). |
+| **System Error** | A configuration issue on our side (non-numeric answer key, judge timeout). An invalid answer format can also trigger it. If the answer is obviously a number, report the problem. |
 
-## 题目状态
+## Problem states
 
-| 状态 | 说明 |
+| State | Meaning |
 |---|---|
-| `passed` | 一旦拿到满分就永久保持，后续错误尝试不会撤销 |
-| `failed` | 首次答错时设置，之后答对则被覆盖 |
-| `not_started` | 从未提交过 |
+| `passed` | Permanent once you earn full credit; later wrong attempts cannot undo it. |
+| `failed` | Set on the first wrong attempt; overwritten by a later pass. |
+| `not_started` | You have never submitted. |
 
-::: warning 被管理员标记
+::: warning Admin flags
 
-如果提交被管理员标记为滥用，该题的解题统计会被清空，提交本身也会改为 Wrong Answer，你会收到一条 System Notice。
+If a submission is flagged by an administrator for abuse, your solve statistics for that problem are cleared and the submission is marked Wrong Answer. You receive a System Notice.
 
 :::
 
-## 为什么结果不止对/错
+## Why verdicts are not just right/wrong
 
-三种提交方式的失败模式不同：数值判题只有对错；AI 批改可以给部分分并给出解法建议。把所有结果压成「Wrong Answer」会让结果页失去学习价值。
+The three submission modes fail differently: a numeric judge can only be right or wrong, while an AI grader can award partial credit and suggest approaches. Collapsing every result into "Wrong Answer" would make the result page useless for learning.
 
-## AI 批改的补充说明
+## Notes on AI grading
 
-- AI 批改的 100 分会正式记为 Accepted，并写入你的题目状态。
-- 图片无法读清时保持 Pending；AI 服务排队时延迟而不是丢失。
-- 反复出现 AI 错误时先重试，仍不行再报告管理员。
+- A score of 100 from the AI grader is recorded as Accepted and written to your problem state.
+- If the image is unreadable, the submission stays Pending; a model-provider queue delays the result rather than losing it.
+- If AI errors persist after a retry, report the problem to an administrator.
 
-相关阅读：[题库与提交](/user/problems.html)、[Token 经济](/user/tokens.html)。
+Related: [Problems & Submission](/user/problems.html), [Tokens](/user/tokens.html).

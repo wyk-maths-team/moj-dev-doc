@@ -1,34 +1,34 @@
 ---
-title: 开发文档
+title: Developer Docs
 icon: code
 order: 1
 index: false
-description: MOJ 的架构、约定、资源版本化、测试与文档写作规范。
+description: MOJ architecture, conventions, asset versioning, testing, and docs writing guide.
 ---
 
-# 开发文档
+# Developer Docs
 
-这一组文档面向要修改平台代码的人：前端页面、Serverless API、判题、部署与文档维护。
+This section is for people changing the platform: frontend pages, Serverless APIs, judging, deployment, and documentation maintenance.
 
-## 阅读顺序
+## Reading order
 
-1. [架构总览](/dev/architecture.html)：技术栈、目录结构与请求路径。
-2. [前端约定](/dev/frontend.html)：多页结构、主题变量与两阶段脚本。
-3. [后端约定](/dev/backend.html)：API 模块、Mongo 连接池、限流与原子写。
-4. [判题与 AI 批改](/dev/judging.html)：数值判题、QuickJS 沙箱、STEPS 两阶段任务。
-5. [静态资源版本化](/dev/assets.html)：`/assets/**` 不可变缓存与 bundle。
-6. [测试与检查](/dev/testing.html)：本地测试套件与 CI。
-7. [AI 网关](/dev/ai-gateway.html)：`/ai` 的对外兼容接口。
-8. [文档写作模板](/dev/writing-guide.html)：新增页面时复制什么、写什么。
+1. [Architecture](/dev/architecture.html): tech stack, directory layout, and request flow.
+2. [Frontend Conventions](/dev/frontend.html): multi-page structure, theme variables, and two-stage scripts.
+3. [Backend Conventions](/dev/backend.html): API modules, the Mongo pool, rate limiting, and atomic writes.
+4. [Judging & AI Grading](/dev/judging.html): numeric judging, the QuickJS sandbox, and the two-phase STEPS task.
+5. [Asset Versioning](/dev/assets.html): immutable caching under `/assets/**` and bundles.
+6. [Testing & Checks](/dev/testing.html): local test suites and CI.
+7. [AI Gateway](/dev/ai-gateway.html): the `/ai` compatibility endpoint.
+8. [Documentation Template](/dev/writing-guide.html): what to copy and write when adding a page.
 
-::: tip 事实来源的优先级
+::: tip Source of truth
 
-运行中的代码与配置是最终依据；本手册和主仓库 `README.md` 是与之对齐的说明。发现不一致时，先核对代码，再修文档，不要反过来改代码迁就文档。
+The running code and configuration are the final authority; this manual and the main repository `README.md` align with them. If they disagree, check the code first and fix the docs, not the code.
 
 :::
 
-## 参考
+## References
 
-- 主仓库：[wyk-maths-team/source-code](https://github.com/wyk-maths-team/source-code)
-- 对外的项目说明：主仓库 `README.md`
-- 内部交接手册与操作细则：主仓库的 `AGENT.md` 与 `private/AGENT-HANDBOOK.md`（本地留存，不随文档站发布）
+- Main repository: [wyk-maths-team/source-code](https://github.com/wyk-maths-team/source-code)
+- Public project overview: `README.md` in the main repository
+- Internal handbook and operating notes: `AGENT.md` and `private/AGENT-HANDBOOK.md` in the main repository (kept locally, not published with this docs site)

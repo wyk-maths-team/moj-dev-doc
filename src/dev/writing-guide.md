@@ -1,103 +1,103 @@
 ---
-title: 文档写作模板
+title: Documentation Template
 icon: pen-to-square
 order: 9
-description: 新增文档页的 frontmatter、章节骨架、Markdown 能力与检查清单。
+description: Frontmatter, page skeleton, Markdown features, and checklist for adding a docs page.
 ---
 
-# 文档写作模板
+# Documentation Template
 
-本页说明如何在文档站里新增一篇页面。复制起点在仓库根目录的 `templates/doc-page.md`。
+This page explains how to add a new page to the docs site. The starting point is `templates/doc-page.md` at the repository root.
 
-## 放在哪里
+## Where pages live
 
-| 目录 | 写给谁 | 例子 |
+| Folder | Audience | Examples |
 |---|---|---|
-| `src/guide/` | 第一次上手的用户与开发者 | 本地开发、环境变量、部署 |
-| `src/user/` | 使用平台的学生 | 题库与提交、Token、PK |
-| `src/dev/` | 修改代码的人 | 架构、前端/后端约定、测试 |
+| `src/guide/` | First-time users and developers | Local development, environment variables, deployment |
+| `src/user/` | Students using the platform | Problems & submission, tokens, PK |
+| `src/dev/` | People changing the code | Architecture, frontend/backend conventions, testing |
 
-URL 规则：
+URL rules:
 
 - `src/<dir>/README.md` → `/<dir>/`
 - `src/<dir>/<name>.md` → `/<dir>/<name>.html`
 
-文件名用 kebab-case；链接统一写 `.html` 路径，例如 `/dev/architecture.html`。
+Use kebab-case file names and link with `.html` paths, for example `/dev/architecture.html`.
 
 ## Frontmatter
 
-| 字段 | 必填 | 说明 |
+| Field | Required | Description |
 |---|---|---|
-| `title` | 是 | 页面标题，也用于导航与侧边栏 |
-| `icon` | 建议 | Font Awesome 图标名（如 `code`、`book`、`gear`） |
-| `order` | 建议 | 同目录内的排序，数字小的在前 |
-| `description` | 是 | 一句话说明，用于 SEO 与链接预览 |
-| `index: false` | 分组首页 | 目录 README 用它作为分组标题，不重复列出 |
-| `keywords` | 可选 | SEO 关键词数组 |
+| `title` | Yes | Page title, also used in navigation and the sidebar |
+| `icon` | Recommended | Font Awesome icon name (such as `code`, `book`, `gear`) |
+| `order` | Recommended | Sort order within the same folder; lower numbers come first |
+| `description` | Yes | One-sentence summary used for SEO and link previews |
+| `index: false` | Folder index | Lets a folder README act as the group heading without being listed again |
+| `keywords` | Optional | SEO keyword array |
 
-侧边栏由 `src/.vuepress/sidebar.ts` 的 `"/": "structure"` 按目录结构自动生成。只有新增顶层导航入口时才需要改 `src/.vuepress/navbar.ts`。
+The sidebar is generated from the folder structure by `"/": "structure"` in `src/.vuepress/sidebar.ts`. Only edit `src/.vuepress/navbar.ts` when adding a top-level section.
 
-## 页面骨架
+## Page skeleton
 
 ````markdown
 ---
-title: 页面标题
+title: Page Title
 icon: circle-info
 order: 10
-description: 一句话说明本页解决什么问题。
+description: One sentence describing what this page solves.
 ---
 
-# 页面标题
+# Page Title
 
-> 一句话结论：本页讲什么、适合谁、读完能做什么。
+> One-sentence takeaway: what this page covers, who it is for, and what you can do after reading it.
 
-## 概览
+## Overview
 
-- 适用对象：
-- 前置条件：
-- 相关页面：
+- Audience:
+- Prerequisites:
+- Related pages:
 
-## 步骤 / 规则
+## Steps / Rules
 
-1. 第一步……
-2. 第二步……
+1. First step...
+2. Second step...
 
-::: tip 提示
-补充说明、易错点、经验。
+::: tip Tip
+Extra context, pitfalls, or practical notes.
 :::
 
-## 示例
+## Example
 
 ```bash
 command --flag
 ```
 
-## 常见问题
+## FAQ
 
-| 现象 | 原因 | 处理 |
+| Symptom | Cause | Fix |
 |---|---|---|
 |  |  |  |
 ````
 
-## Markdown 能力
+## Markdown features
 
-主题已启用常用增强：
+Common theme enhancements are enabled:
 
 ```markdown
-::: tip 提示
+::: tip Tip
 :::
-::: warning 注意
+::: warning Note
 :::
-::: danger 危险 / 不要这样做
+::: danger Do not do this
 :::
 
-行内数学：$a^2 + b^2 = c^2$
+Inline math: $a^2 + b^2 = c^2$
 
-- [x] 任务列表
-- [ ] 待办
+- [x] Task list item
+- [ ] Pending item
 ```
 
-代码组（同屏切换）：
+Tabs that switch in place:
 
 ````markdown
 ::: code-tabs
@@ -113,20 +113,20 @@ pnpm docs:dev
 :::
 ````
 
-## 写作原则
+## Writing principles
 
-1. **先结论后解释**：开头一句说明本页能解决什么问题。
-2. **写给读者**：用「你」或明确角色，不写内部对话口吻。
-3. **可复制**：命令、路径、配置用代码块，能直接粘贴运行。
-4. **不泄露**：不写密钥、真实学生数据、完整题库导出或未公开题目。示例用占位符，如 `<TOKEN>`、`<DOMAIN>`。
-5. **可验证**：涉及行为、数字、路径时对照代码或实际运行结果；不确定就标注「待补充」。
-6. **互链**：相关页面用站内链接连起来，减少孤岛页面。
+1. **Conclusion first**: open with one sentence stating what the page solves.
+2. **Write for the reader**: address "you" or a named role, not an internal conversational tone.
+3. **Copy-pasteable**: use code blocks for commands, paths, and configuration so they can be run directly.
+4. **No leaks**: never include secrets, real student data, full problem-bank exports, or unreleased problems. Use placeholders such as `<TOKEN>` and `<DOMAIN>`.
+5. **Verifiable**: check behaviour, numbers, and paths against code or real runs; mark "To be added" when uncertain.
+6. **Cross-link**: connect related pages with internal links to avoid orphan pages.
 
-## 新增页面检查清单
+## Checklist for a new page
 
-- [ ] frontmatter 的 `title`、`icon`、`order`、`description` 已填
-- [ ] 文件名与站内链接为 `.html` 路径
-- [ ] 在所属目录的 README 索引里加入了链接（若是新主题）
-- [ ] `npm run docs:dev` 下页面出现在侧边栏且排序正确
-- [ ] `npm run docs:build` 通过
-- [ ] 没有密钥、个人信息或未公开题库内容
+- [ ] Frontmatter has `title`, `icon`, `order`, and `description`
+- [ ] File name and internal links use `.html` paths
+- [ ] Added a link to the folder README index if this is a new topic
+- [ ] The page appears in the sidebar in the right position under `npm run docs:dev`
+- [ ] `npm run docs:build` passes
+- [ ] No secrets, personal data, or unreleased problem-bank content

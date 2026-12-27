@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const sourceRoot = path.join(projectRoot, "src");
 const publicRoot = path.join(sourceRoot, ".vuepress", "public");
-const siteUrl = (process.env.DOCS_SITE_URL ?? "https://doc.moj.wyk.edu.hk").replace(/\/$/, "");
+const siteUrl = (process.env.DOCS_SITE_URL ?? "https://moj-dev-doc.vercel.app").replace(/\/$/, "");
 
 async function markdownFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });

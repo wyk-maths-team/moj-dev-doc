@@ -1,44 +1,44 @@
 ---
-title: 页面标题
+title: Page Title
 icon: circle-info
 order: 99
-description: 一句话说明本页解决什么问题，会用于页面 SEO 与链接预览。
+description: One sentence describing what this page solves. Used for SEO and link previews.
 keywords:
   - MOJ
-  - 关键词
+  - keyword
 ---
 
-# 页面标题
+# Page Title
 
-> 一句话结论：本页讲什么、适合谁、读完能做什么。
+> One-sentence takeaway: what this page covers, who it is for, and what you can do after reading it.
 
-## 概览
+## Overview
 
-- 适用对象：
-- 前置条件：
-- 相关页面：
+- Audience:
+- Prerequisites:
+- Related pages:
 
-## 步骤 / 规则
+## Steps / Rules
 
-1. 第一步……
-2. 第二步……
+1. First step...
+2. Second step...
 
-::: tip 提示
-补充说明、易错点、经验。
+::: tip Tip
+Extra context, pitfalls, or practical notes.
 :::
 
-## 示例
+## Example
 
 ```bash
 command --flag
 ```
 
-## 常见问题
+## FAQ
 
-| 现象 | 原因 | 处理 |
+| Symptom | Cause | Fix |
 |---|---|---|
 |  |  |  |
 
-## 下一步
+## Next steps
 
-- [相关页面](/dev/)
+- [Related page](/dev/)

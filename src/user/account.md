@@ -1,50 +1,50 @@
 ---
-title: 账号与设置
+title: Settings & Account
 icon: gear
 order: 9
-description: 登录方式、个人设置、消息、团队账号、隐私与平台规则。
+description: Sign-in, personal settings, messages, team accounts, privacy, and platform rules.
 ---
 
-# 账号与设置
+# Settings & Account
 
-## 登录与注册
+## Sign-in and registration
 
-- **WYK 学生**：使用学校账号 `sXXXXX@cloud.wyk.edu.hk` 通过 Microsoft OAuth 登录；只接受 `cloud.wyk.edu.hk` 域。
-- **其他用户**：由管理员手动创建账号，平台不提供自助注册。
-- 非 Microsoft 登录的账号可以在账号设置里修改密码（还有忘记密码 / 重置密码页面）。
+- **WYK students**: sign in with your school account `sXXXXX@cloud.wyk.edu.hk` through Microsoft OAuth; only the `cloud.wyk.edu.hk` domain is accepted.
+- **Everyone else**: accounts are created manually by an administrator; there is no self-service sign-up.
+- Accounts that do not use Microsoft sign-in can change their password in account settings (there are also forgot-password and reset-password pages).
 
-## 每浏览器设置
+## Per-browser settings
 
-以下设置保存在浏览器 `localStorage`，**不会跨设备同步**：
+These settings are stored in browser `localStorage` and **do not sync between devices**:
 
-| 设置 | 效果 |
+| Setting | Effect |
 |---|---|
-| Theme | 浅色、深色或 sci-fi 主题 |
-| Font size | 整体字号缩放 |
-| 3D buttons | 按钮立体感与按压动画 |
-| Animations | 动画总开关（也遵循系统「减少动态效果」偏好） |
-| Compact mode | 更紧凑的间距，一屏显示更多内容 |
-| Hide difficulty | 隐藏 `Lv.N` 徽章 |
-| Show tags | 题目列表是否显示标签 |
-| Accept PK requests | 是否接收 PK 挑战通知 |
+| Theme | Light, dark, or sci-fi skin |
+| Font size | Scales the whole interface |
+| 3D buttons | Adds depth and a press animation to every button |
+| Animations | Master switch for transitions (also honours the system reduced-motion preference) |
+| Compact mode | Tighter spacing with more content on screen |
+| Hide difficulty | Hides the `Lv.N` badge |
+| Show tags | Toggles tags in the problem list |
+| Accept PK requests | Whether incoming PK challenges notify you |
 
-## 账号资料
+## Account details
 
-- 显示名与头像对其他用户可见；真实姓名始终显示在个人主页上。
-- 只有非 Microsoft 登录的账号可以修改密码。
-- **Messages**（`/messages`）是站内收件箱，用来接收管理员通知。
-- **Team accounts**：用于团队比赛的共享登录，会出现在比赛排名中，但不进入个人排行榜，也不能发起 PK。
+- Your display name and avatar are visible to other users; your real name is always shown on your profile.
+- Only accounts without Microsoft sign-in can change their password.
+- **Messages** (`/messages`) is the internal inbox for administrator notices.
+- **Team accounts** are shared logins for team contests. They appear in contest standings but are excluded from the individual leaderboard and cannot be challenged to a PK match.
 
-## 隐私与数据
+## Privacy and data
 
-- 你的提交内容（答案文本、图片、解答步骤）会存储到服务器。
-- 其他用户在解出该题前看不到你的答案，管理员除外。
-- 真实姓名始终显示。
+- Your submission content (answer text, uploaded images, solution steps) is stored on the server.
+- Other users cannot see your answers until they have solved the problem themselves, except administrators.
+- Real names are always shown.
 
-## 平台规则与诚信
+## Platform rules and integrity
 
-- 每次操作（提交、删除、管理员修改）都会写入审计日志。
-- 比赛结果是公开的，赛后管理员可复核。
-- AI 批改已对提示注入做防护：要求它泄露参考答案不会成功。
-- Token 余额有审计；利用余额边界漏洞会被回滚，并可能失去访问权限。
-- 题目可能来自 OCR 导入，偶尔有格式问题；发现异常请用题目页的 **Report** 按钮反馈。
+- Every action (submission, deletion, administrative change) is written to an audit log.
+- Contest results are public and can be reviewed by administrators after the contest.
+- The AI grader is hardened against prompt injection: asking it to reveal the reference answer does not work.
+- Token balances are audited; exploiting a balance edge case will be reversed and may cost you access.
+- Problems may come from OCR imports and occasionally contain formatting glitches; use the **Report** button on the problem page to flag them.

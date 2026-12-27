@@ -1,0 +1,19 @@
+// Blue accent for all neutral UI and callouts.
+// Semantic red/green/amber is kept for success, error, warning, and danger affordances.
+:root {
+  --tip-c-accent: var(--vp-c-accent-bg);
+  --tip-c-text: var(--vp-c-accent);
+  --tip-c-soft: var(--vp-c-accent-soft);
+
+  --info-c-accent: var(--vp-c-accent-bg);
+  --info-c-text: var(--vp-c-accent);
+  --info-c-soft: var(--vp-c-accent-soft);
+
+  --note-c-accent: var(--vp-c-accent-bg);
+  --note-c-text: var(--vp-c-accent);
+  --note-c-soft: var(--vp-c-accent-soft);
+
+  --important-c-accent: var(--vp-c-accent-bg);
+  --important-c-text: var(--vp-c-accent);
+  --important-c-soft: var(--vp-c-accent-soft);
+}

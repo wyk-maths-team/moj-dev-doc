@@ -1,57 +1,57 @@
 # moj-dev-doc
 
-WYK Maths Team（MOJ）的文档站模板，基于 [VuePress 2](https://v2.vuepress.vuejs.org/) + [vuepress-theme-hope](https://theme-hope.vuejs.press/)，结构参照 [BetterGI 文档站](https://www.bettergi.com/doc.html)。
+Documentation site for WYK Maths Team (MOJ), built with [VuePress 2](https://v2.vuepress.vuejs.org/) and [vuepress-theme-hope](https://theme-hope.vuejs.press/). The structure follows the [BetterGI docs site](https://www.bettergi.com/doc.html).
 
-内容依据主仓库 [wyk-maths-team/source-code](https://github.com/wyk-maths-team/source-code) 的 `README.md` 与内部说明草拟；标有「待补充」的地方需要在后续迭代中补齐。
+Content is based on `README.md` and internal notes in the main repository [wyk-maths-team/source-code](https://github.com/wyk-maths-team/source-code). Items marked "To be added" need more detail in later iterations.
 
-## 目录结构
+## Structure
 
 ```text
 moj-dev-doc/
 ├── src/
 │   ├── .vuepress/
-│   │   ├── config.ts        站点配置（标题、SEO、bundler）
-│   │   ├── theme.ts         主题配置（导航、侧边栏、markdown 增强）
-│   │   ├── navbar.ts        顶部导航
-│   │   ├── sidebar.ts       侧边栏（structure：自动按目录生成）
-│   │   └── public/          logo、favicon、robots、sitemap
-│   ├── README.md            首页（home: true）
-│   ├── guide/               快速上手 + 本地开发 / 环境变量 / 部署
-│   ├── user/                用户手册
-│   └── dev/                 开发文档 + 文档写作模板
+│   │   ├── config.ts        site config (title, SEO, bundler)
+│   │   ├── theme.ts         theme config (navbar, sidebar, markdown)
+│   │   ├── navbar.ts        top navigation
+│   │   ├── sidebar.ts       sidebar ("structure": generated from folders)
+│   │   └── public/          logo, favicon, robots, sitemap
+│   ├── README.md            home page (home: true)
+│   ├── guide/               getting started, local dev, env, deploy
+│   ├── user/                user guide
+│   └── dev/                 developer docs and page template
 ├── scripts/generate-sitemap.mjs
-├── templates/doc-page.md    新增文档页的复制起点
+├── templates/doc-page.md    starting point for new pages
 └── .github/workflows/build.yml
 ```
 
-## 本地运行
+## Local development
 
 ```bash
 npm install
 npm run docs:dev        # http://localhost:8080
 ```
 
-构建静态站点：
+Build the static site:
 
 ```bash
-npm run docs:build      # 输出到 src/.vuepress/dist
+npm run docs:build      # output: src/.vuepress/dist
 ```
 
-## 写作约定
+## Writing docs
 
-- 新页面：复制 `templates/doc-page.md`，放到 `src/user/`、`src/dev/` 或 `src/guide/`。
-- Frontmatter 至少包含 `title`、`icon`、`order`、`description`。
-- 侧边栏由 `sidebar.ts` 的 `"/": "structure"` 按目录与 `order` 自动生成；只有新增顶层导航时才需要改 `navbar.ts`。
-- 完整说明见 [/dev/writing-guide.html](src/dev/writing-guide.md)。
+- Copy `templates/doc-page.md` into `src/user/`, `src/dev/`, or `src/guide/`.
+- Frontmatter should include `title`, `icon`, `order`, and `description`.
+- The sidebar is generated from folders and `order` via `sidebar.ts` (`"/": "structure"`). Only edit `navbar.ts` when adding a top-level section.
+- See the full guide at [/dev/writing-guide.html](src/dev/writing-guide.md).
 
-## 部署到 Vercel
+## Deploying to Vercel
 
-1. 在 Vercel 导入本仓库；
-2. Framework Preset 选 **Other**；
-3. Build Command：`npm run docs:build`，Output Directory：`src/.vuepress/dist`；
-4. 可选环境变量 `DOCS_SITE_URL`（默认 `https://doc.moj.wyk.edu.hk`，用于 sitemap 与 SEO）；
-5. 绑定文档域名后部署。
+1. Import this repository in Vercel.
+2. Framework Preset: **Other**.
+3. Build Command: `npm run docs:build`; Output Directory: `src/.vuepress/dist`.
+4. Optional environment variable `DOCS_SITE_URL` (default `https://moj-dev-doc.vercel.app`; set it to `https://doc.moj.wyk.edu.hk` once the custom domain is attached).
+5. Attach the domain and deploy.
 
-## 与主仓库的关系
+## Relationship to the main repository
 
-本目录是一个**独立 Git 仓库**（自己的 `.git`），不随主仓库提交。主仓库的 `.gitignore` 已忽略 `moj-dev-doc/`。
+This directory is an **independent Git repository** with its own `.git`, so it is not committed with the main repository. The main repository ignores `moj-dev-doc/` in `.gitignore`.

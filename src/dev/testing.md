@@ -1,48 +1,48 @@
 ---
-title: 测试与检查
+title: Testing & Checks
 icon: bug
 order: 7
-description: 本地测试命令、语法闸门与 CI 流程。
+description: Local test commands, the syntax gate, and the CI workflow.
 ---
 
-# 测试与检查
+# Testing & Checks
 
-## 命令
+## Commands
 
-| 命令 | 内容 |
+| Command | What it runs |
 |---|---|
 | `npm test` | `node --test tests/*.test.mjs` |
-| `npm run check:syntax` | 全仓 JS/JSON 语法闸门 |
-| `npm run check:versions` | 资源指纹清单与源 HTML 残留检查 |
-| `npm run test:db` | Mongo 连接池/并发测试（需要本地服务） |
-| `npm run test:guards` | 守卫相关测试 |
-| `npm run test:errors` | 错误处理测试 |
-| `npm run test:e2e:hub` | Token Hub 端到端测试 |
+| `npm run check:syntax` | Full-repository JS/JSON syntax gate |
+| `npm run check:versions` | Asset manifest freshness and leftover source-HTML checks |
+| `npm run test:db` | Mongo pool/concurrency tests (requires a local server) |
+| `npm run test:guards` | Guard-related tests |
+| `npm run test:errors` | Error-handling tests |
+| `npm run test:e2e:hub` | Token Hub end-to-end test |
 
-跑单个测试文件：
+Run a single test file:
 
 ```bash
 node --test tests/<name>.test.mjs
 ```
 
-::: warning 已知过时夹具
+::: warning Known stale fixture
 
-`npm run test:quests` 依赖的本地夹具已被标记为过时，失败时先确认是否与该已知问题有关。
+`npm run test:quests` relies on a local fixture marked as outdated; check whether a failure is related to that known issue.
 
 :::
 
 ## CI
 
-`.github/workflows/ci.yml` 在每次 push / pull request 上运行：
+`.github/workflows/ci.yml` runs on every push and pull request:
 
-1. Node 24（带 npm 缓存）安装依赖；
-2. 语法闸门（全部 JS + 关键 JSON）；
-3. 后续的 Chromium/WebKit 回归。
+1. Installs dependencies on Node 24 (with npm cache);
+2. Runs the syntax gate (all JS plus key JSON);
+3. Runs the Chromium/WebKit regression suite.
 
-## 测试原则
+## Testing principles
 
-- 需要登录态的页面用 Playwright 拦截 `**/api/**` 返回夹具数据，不要依赖真实学生账号或生产数据。
-- 改动共享 `lib/` 后重启本地服务再测；仅重载 API 入口模块不会刷新共享依赖。
-- 测试与夹具不要包含真实密钥、学生个人信息或完整题库导出。
+- For logged-in pages, use Playwright to intercept `**/api/**` with fixture data; never rely on real student accounts or production data.
+- Restart the local server after changing shared `lib/` code; reloading only API entry modules does not refresh shared dependencies.
+- Tests and fixtures must not contain real secrets, personal student data, or full problem-bank exports.
 
-相关阅读：[本地开发](/guide/local-dev.html)、[静态资源版本化](/dev/assets.html)。
+Related: [Local Development](/guide/local-dev.html), [Asset Versioning](/dev/assets.html).

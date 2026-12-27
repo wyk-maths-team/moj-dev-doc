@@ -1,13 +1,13 @@
 ---
-title: 部署
+title: Deployment
 icon: cloud-arrow-up
 order: 4
-description: 用 Vercel 部署 MOJ 主站与文档站。
+description: Deploy the MOJ main site and the docs site with Vercel.
 ---
 
-# 部署
+# Deployment
 
-## 部署前检查
+## Pre-deploy checks
 
 ```bash
 npm test
@@ -15,19 +15,19 @@ npm run check:syntax
 npm run check:versions
 ```
 
-部署时的构建命令是 `npm run build`，它会运行 `scripts/version-assets.mjs --in-place`，把各 JS/CSS 的内容 hash 注入部署工作区的 HTML（源文件本身不保留 `?v=`）。详见[静态资源版本化](/dev/assets.html)。
+The deployment build command is `npm run build`, which runs `scripts/version-assets.mjs --in-place` to inject content hashes for each JS/CSS file into the deployment workspace HTML (source files do not keep `?v=`). See [Asset Versioning](/dev/assets.html).
 
-## 方案 A：Vercel Git 集成（推荐）
+## Option A — Vercel Git integration (recommended)
 
-1. 把仓库推到 GitHub（`wyk-maths-team/source-code` 的 `main` 分支）。
-2. Vercel Dashboard → **Add New → Project → Import Git Repository**。
-3. Framework Preset 选 **Other**；Node.js 版本取自 `package.json`（24.x）；Install Command 为 `npm install`；Build Command 设为 `npm run build`。
-4. 在 **Environment Variables** 中配置所需变量（至少 `MONGODB_URI`、`MONGODB_DB`、`JWT_SECRET`、`ALLOWED_DOMAIN`）。
-5. Deploy。之后每次推送 `main` 都会触发生产部署。
-6. 在 **Domains** 绑定 `moj.wyk.edu.hk`，按 Vercel 提示配置 DNS。
-7. 更新 `WEBAUTHN_ORIGIN=https://moj.wyk.edu.hk`、`WEBAUTHN_RP_ID=moj.wyk.edu.hk` 与 OAuth 回调地址，然后重新部署。
+1. Push the repository to GitHub (`wyk-maths-team/source-code`, `main` branch).
+2. In the Vercel Dashboard, go to **Add New → Project → Import Git Repository**.
+3. Framework Preset: **Other**; Node.js version comes from `package.json` (24.x); Install Command: `npm install`; Build Command: `npm run build`.
+4. Add the required variables under **Environment Variables** (at least `MONGODB_URI`, `MONGODB_DB`, `JWT_SECRET`, `ALLOWED_DOMAIN`).
+5. Deploy. Every subsequent push to `main` triggers a production deployment.
+6. Add `moj.wyk.edu.hk` under **Domains** and configure DNS as Vercel instructs.
+7. Update `WEBAUTHN_ORIGIN=https://moj.wyk.edu.hk`, `WEBAUTHN_RP_ID=moj.wyk.edu.hk`, and OAuth redirect URLs, then redeploy.
 
-## 方案 B：Vercel CLI
+## Option B — Vercel CLI
 
 ```bash
 npm install -g vercel
@@ -39,24 +39,24 @@ printf '%s' "$JWT_SECRET"  | vercel env add JWT_SECRET production
 vercel --prod
 ```
 
-环境变量改动后需要重新部署才生效。本地可用 `vercel dev` 或 `vercel env pull .env.local`（拉下来的文件不要提交）。
+Environment variable changes require a redeploy to take effect. Locally, use `vercel dev` or `vercel env pull .env.local` (never commit pulled files).
 
-## 部署注意事项
+## Deployment notes
 
-- 题目表述与配图等大资源通过 jsDelivr 从 `wyk-math-team/static` 提供，不在主仓库。
-- 写入题库后刷新 `metadata.problemsVersion`，让服务端目录缓存失效。
-- 修改数据库内容前，先校验 ID、答案、难度字段与图片 URL。
-- 生产环境包含真实学生账号与记录：保护好 `.env.local`、Vercel token 与生产数据库凭据。
+- Large assets such as statements and figures are served from `wyk-math-team/static` via jsDelivr, not from the main repository.
+- Bump/refresh `metadata.problemsVersion` after problem-bank writes so serverless catalog caches invalidate.
+- Validate IDs, answers, difficulty fields, and image URLs before writing production data.
+- Production contains real student accounts and records: protect `.env.local`, Vercel tokens, and production database credentials.
 
-## 文档站部署
+## Docs site deployment
 
-文档站（本仓库）是独立项目，部署方式相同但更简单：
+The docs site (this repository) is an independent project with a simpler deployment:
 
-| 配置 | 值 |
+| Setting | Value |
 |---|---|
 | Framework Preset | Other |
 | Build Command | `npm run docs:build` |
 | Output Directory | `src/.vuepress/dist` |
-| 环境变量 | `DOCS_SITE_URL`（默认 `https://doc.moj.wyk.edu.hk`） |
+| Environment variable | `DOCS_SITE_URL` (default `https://moj-dev-doc.vercel.app`; set to `https://doc.moj.wyk.edu.hk` after attaching the custom domain) |
 
-部署后绑定文档域名并在 DNS 中配置即可。
+After deployment, attach your custom domain and configure DNS.

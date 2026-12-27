@@ -1,43 +1,43 @@
 ---
-title: 前端约定
+title: Frontend Conventions
 icon: palette
 order: 3
-description: 无框架多页结构、主题变量、两阶段脚本加载与资源版本化。
+description: Framework-free multi-page structure, theme variables, two-stage scripts, and asset versioning.
 ---
 
-# 前端约定
+# Frontend Conventions
 
-## 无框架多页应用
+## Framework-free multi-page application
 
-- 每个页面是根目录（或子目录）里的一个 `.html`；样式和脚本都有对应的静态文件。
-- 新页面由 `node tools/new-page.mjs <name>` 从 `_template/` 生成，脚本会同时接好导航与 `vercel.json` 路由（可用 `--no-nav`、`--no-route`、`--dry` 控制）。
+- Every page is an `.html` file in the repository root (or a subdirectory), with matching static CSS and JS files.
+- New pages are generated from `_template/` with `node tools/new-page.mjs <name>`; the script also wires up navigation and the `vercel.json` route (use `--no-nav`, `--no-route`, or `--dry` to control it).
 
-## 布局与主题
+## Layout and themes
 
-界面骨架是**顶栏 + 固定侧边栏 + 内容区**。配色由两组正交的 CSS 变量驱动：
+The shell is a **topbar + fixed sidebar + content area**. Colours come from two orthogonal sets of CSS variables:
 
-- `data-theme`（`light` / `dark` / `scifi`）：内容区主题。
-- `data-nav-theme`（`green` / `blue`）：只影响 topbar 与 sidebar，可独立换色。
+- `data-theme` (`light` / `dark` / `scifi`): content-area theme.
+- `data-nav-theme` (`green` / `blue`): topbar and sidebar only, independently switchable.
 
-圆角统一 6 / 10 / 14 三档，阴影三档且 `scifi` 下换成青色光晕，强调色由 `--accent` 单点控制；字号基准 14px，字体栈以 Segoe UI 打头。整体是克制的工具型界面：信息密度高、装饰少、靠留白与细边框分区。
+Radii use three steps (6 / 10 / 14), shadows use three levels, and under `scifi` the shadows become cyan glows. The accent colour is controlled by `--accent`; the base font size is 14px and the font stack starts with Segoe UI. The overall look is a restrained tool-like interface: dense information, minimal decoration, and separation through whitespace and thin borders.
 
-## 两阶段脚本
+## Two-stage scripts
 
-共享脚本被语义性地拆成两组（bundle 也按此拆）：
+Shared scripts are split semantically into two groups (and the bundle follows the same split):
 
-| 段 | 内容 | 加载方式 |
+| Stage | Contents | Loading |
 |---|---|---|
-| **head** | `arch-render.js` + 13 个 `core/*`（ui / net / ban-guard / latex-doc / status-badge / script-panel / api / padstore / img / radial-menu / ban-screen / ban-index / page） | `<head>` 内同步 `document.write`，无 DOM 依赖 |
-| **body** | `auth.js`、`core/catalog-cache.js`、`app.js`、`topbar.js`、`sidebar.js`、`core/polling.js`、`heartbeat.js`、`pk-invite-widget.js`、`pk-notify.js` | 需要 DOM，在 body 加载 |
+| **head** | `arch-render.js` + 13 `core/*` modules (ui / net / ban-guard / latex-doc / status-badge / script-panel / api / padstore / img / radial-menu / ban-screen / ban-index / page) | Synchronous `document.write` inside `<head>`; no DOM dependencies |
+| **body** | `auth.js`, `core/catalog-cache.js`, `app.js`, `topbar.js`, `sidebar.js`, `core/polling.js`, `heartbeat.js`, `pk-invite-widget.js`, `pk-notify.js` | Requires the DOM and loads in the body |
 
-::: danger 不要合并两组
+::: danger Do not merge the two groups
 
-`app.js` 的 `initApp()` 要读 `document.body.classList`；若在 `<head>` 执行会抛错，导致 topbar / sidebar 全空。`document.write` 也是必需的（不是 `appendChild`），才能保持同步按序执行。
+`app.js`'s `initApp()` reads `document.body.classList`; running it in `<head>` throws and leaves the topbar and sidebar empty. `document.write` is also required (not `appendChild`) to keep synchronous execution order.
 
 :::
 
-## bundle 与版本号
+## Bundles and versioning
 
-- `assets/js/bundle-loader.js` 根据 `localStorage['moj:perf:bundle']` 决定加载合并包还是原始文件，`data-part="head"|"body"` 区分两段。
-- 改共享脚本时用 `node tools/build-bundle.mjs` 重建，并同步 `tools/build-bundle.mjs` 的 `PARTS` 与 `assets/js/bundle-loader.js` 的 `LISTS`，然后 `node tools/check-bundle-lists.mjs` 校验。
-- 任何 JS/CSS 改动后必须刷新资源指纹：`npm run version:assets`（详见[静态资源版本化](/dev/assets.html)）。
+- `assets/js/bundle-loader.js` decides between the merged bundle and raw files based on `localStorage['moj:perf:bundle']`, with `data-part="head"|"body"` selecting the stage.
+- After changing shared scripts, rebuild with `node tools/build-bundle.mjs` and keep `PARTS` in `tools/build-bundle.mjs` in sync with `LISTS` in `assets/js/bundle-loader.js`, then run `node tools/check-bundle-lists.mjs`.
+- After any JS/CSS change, refresh the asset manifest with `npm run version:assets` (see [Asset Versioning](/dev/assets.html)).

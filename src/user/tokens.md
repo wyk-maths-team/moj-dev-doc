@@ -1,42 +1,42 @@
 ---
-title: Token 经济
+title: Tokens
 icon: coins
 order: 4
-description: 每日与永久余额、Token 的获取和花费，以及 Token Hub。
+description: Daily and permanent balances, earning and spending tokens, and Token Hub.
 ---
 
-# Token 经济
+# Tokens
 
-Token 是平台货币，用来限制 AI 批改、主题等特殊功能，也是 PK 对局的下注筹码。
+Tokens are the platform currency. They gate special features such as AI grading and themes, and they are the stakes used in PK matches.
 
-## 两种余额
+## Two balances
 
-| 余额 | 初始值 | 行为 |
+| Balance | Initial value | Behaviour |
 |---|---|---|
-| `daily` | 30,000 | 每天（香港时间）补满到 30,000；花费先从这里扣；未用完的每日额度**不累积** |
-| `global` | 100,000 | 永久；只有当 `daily` 用完时才会动用；奖励和奖金进入这一账户 |
+| `daily` | 30,000 | Refills to 30,000 every day (Hong Kong time); spending draws from here first; unused daily quota **does not** accumulate |
+| `global` | 100,000 | Permanent; only touched when `daily` is exhausted; rewards and prize money are paid here |
 
-## 获取
+## Earning
 
-| 方式 | 数量 |
+| Source | Amount |
 |---|---|
-| 每日登录 | 10,000，每天一次 |
-| 每日任务（解出至少 1 道达到目标难度的题） | 30,000，每天一次；目标难度由你的 Rating 推导 |
-| 成就解锁（一次性） | common 5,000 / uncommon 15,000 / rare 40,000 / epic 100,000 / legendary 250,000 |
-| PK 对局奖金 | 按对局结算规则分配 |
+| Daily login | 10,000, once per day |
+| Daily quest (solve at least one problem at or above your target difficulty) | 30,000, once per day; target difficulty is derived from your rating |
+| Achievement unlocks (one-off) | common 5,000 / uncommon 15,000 / rare 40,000 / epic 100,000 / legendary 250,000 |
+| PK prize money | Distributed by the match settlement rules |
 
-## 花费
+## Spending
 
-| 项目 | 价格 |
+| Item | Price |
 |---|---|
-| Steps 批改 | `难度 × 3,000`（Lv.4 需 12,000；Lv.8 需 24,000） |
-| 更换主题 | 每次 300,000 |
-| PK 下注 | 每局最低 10,000 |
+| Steps grading | `difficulty × 3,000` (Lv.4 costs 12,000; Lv.8 costs 24,000) |
+| Changing your theme | 300,000 per change |
+| PK stake | Minimum 10,000 per match |
 
-花费顺序：先用 `daily`，再用 `global`。
+Spending order: `daily` first, then `global`.
 
 ## Token Hub
 
-`/token-hub` 是每日任务与主题商店的入口，可以在这里领每日奖励、预览并购买主题。
+`/token-hub` is the entry point for daily quests and the theme shop, where you can claim daily rewards and preview or buy themes.
 
-相关阅读：[PK 对战](/user/pk.html)、[成就与进度](/user/progress.html)。
+Related: [PK](/user/pk.html), [Achievements & Progress](/user/progress.html).

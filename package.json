@@ -2,7 +2,7 @@
   "name": "moj-dev-doc",
   "version": "0.1.0",
   "private": true,
-  "description": "WYK Maths Team (MOJ) 文档站：用户手册与开发文档",
+  "description": "WYK Maths Team (MOJ) documentation site: user guide and developer docs",
   "license": "MIT",
   "type": "module",
   "engines": {

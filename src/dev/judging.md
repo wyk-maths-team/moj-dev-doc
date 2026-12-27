@@ -1,37 +1,37 @@
 ---
-title: 判题与 AI 批改
+title: Judging & AI Grading
 icon: flask
 order: 5
-description: 数值判题、QuickJS 自定义判题与 AI 步骤/图片批改链路。
+description: Numeric judging, the QuickJS custom judge, and the AI steps/image grading chain.
 ---
 
-# 判题与 AI 批改
+# Judging & AI Grading
 
-## 数值判题
+## Numeric judging
 
-- 接受有限数字，与存储的参考答案相差 `1e-6` 以内即 Accepted。
-- 提交的 `ans` 常量算式会先求值；非数字答案按去空白后的字符串匹配。
+- Accepts finite numbers within `1e-6` of the stored reference answer.
+- Submitted constant expressions in `ans` are evaluated first; non-numeric answers are matched as whitespace-trimmed strings.
 
-## 自定义逻辑
+## Custom logic
 
-- 作者可选的 JavaScript 逻辑在 QuickJS WebAssembly 沙箱里运行：**16 MB 内存、1.5 s** 上限。
-- 得分 100 记为 Accepted。
-- 实现见 `lib/logic-runner.js`。
+- Author-provided JavaScript logic runs in a QuickJS WebAssembly sandbox: **16 MB memory, 1.5 s** limit.
+- A score of 100 is recorded as Accepted.
+- Implementation: `lib/logic-runner.js`.
 
-## AI 批改
+## AI grading
 
-- `/api/steps-grade` 与 `/api/image-grade` 通过模型链批改解答步骤与照片。
-- 模型分数 100 分会写入 `userstats.states[pid] = 'passed'` 并入库为 AC；图片批改同样落正式状态。
-- 模型链当前为 DeepSeek（`lib/model-router.js`）。
+- `/api/steps-grade` and `/api/image-grade` grade written steps and photos through the model chain.
+- A model score of 100 writes `userstats.states[pid] = 'passed'` and records an AC submission; image grading records official state too.
+- The current model chain uses DeepSeek (`lib/model-router.js`).
 
-### STEPS 的两阶段与幂等
+### Two-phase, idempotent STEPS
 
-1. `saveStepsModelResult` 保存模型结果、确定性的 `subid` 以及 `charge/peak`。
-2. `finalizeStepsGradingTask` 用 120 秒租约 + checkpoint 幂等地写提交、用户状态、首次奖励、竞赛计分、后续钩子、扣费与用量。
-3. 接口若返回 `{ success: true, status: 'processing', taskId }`，**前端继续查询同一个 `taskId`**（见 `map.js:pollStepsGrade`、`pd-extras.js`），不要提示重试新建任务。
+1. `saveStepsModelResult` stores the model result, the deterministic `subid`, and `charge/peak`.
+2. `finalizeStepsGradingTask` uses a 120-second lease plus a checkpoint to idempotently write the submission, user state, first-time reward, contest scoring, follow-up hooks, charge, and usage.
+3. If the endpoint returns `{ success: true, status: 'processing', taskId }`, the **frontend keeps polling the same `taskId`** (see `map.js:pollStepsGrade` and `pd-extras.js`), not offer a retry that creates a new task.
 
-## 没有判题器的题
+## Problems without a judge
 
-既没有数值 `ans` 也没有自定义 `logic` 的题目，需要启用 AI 批改模式或补上判题实现。
+Problems with neither a numeric `ans` nor custom `logic` need AI grading modes or a proper judge implementation.
 
-相关阅读：[静态资源版本化](/dev/assets.html)、[后端约定](/dev/backend.html)。
+Related: [Asset Versioning](/dev/assets.html), [Backend Conventions](/dev/backend.html).

@@ -1,40 +1,40 @@
 ---
-title: 成就与进度
+title: Achievements & Progress
 icon: chart-line
 order: 7
-description: 成就分组与奖励、Rating 计算思路、排行榜与统计入口。
+description: Achievement groups and rewards, how rating works, and where to find your statistics.
 ---
 
-# 成就与进度
+# Achievements & Progress
 
-## 成就
+## Achievements
 
-平台共有 **37** 个成就，分为七组，会在使用过程中自动解锁并发放 Token：
+There are **37** achievements in seven groups. They unlock automatically as you use the platform and pay tokens:
 
-| 分组 | 奖励内容 |
+| Group | What it rewards |
 |---|---|
-| Milestone | 累计解出 1、10、25、50、100、200、500、1000、2000 题 |
-| Difficulty | 解出难度 ≥3、4、5、6、7 的题 |
-| Streak | 连续 3、7、30、100 天提交 |
-| Efficiency | 首次尝试即通过（1、10、50 题）、单日解出 5、10、15、20 题 |
-| Accuracy | 解题率 30%–90%，需至少尝试 20 题 |
-| Fun | 在特殊时段提交、某天全部尝试均成功等 |
-| Hidden | 两个隐藏成就，卡片显示 `???` |
+| Milestone | 1, 10, 25, 50, 100, 200, 500, 1000, 2000 problems solved in total |
+| Difficulty | Solving a problem at or above difficulty 3, 4, 5, 6, 7 |
+| Streak | Submitting on 3, 7, 30, 100 consecutive days |
+| Efficiency | First-try solves (1, 10, 50) and problems solved in a single day (5, 10, 15, 20) |
+| Accuracy | Solve ratio from 30% to 90%, requiring at least 20 problems attempted |
+| Fun | Submitting at unusual hours, a day where every attempt succeeded, and similar |
+| Hidden | Two undisclosed achievements shown as `???` |
 
-奖励按稀有度发放：common 5,000 / uncommon 15,000 / rare 40,000 / epic 100,000 / legendary 250,000，全部解锁约值 2,000,000 Token。奖励进入 `global` 余额。进度按**不同题目**计数，同一题重复提交只算一次。
+Rewards by rarity: common 5,000 / uncommon 15,000 / rare 40,000 / epic 100,000 / legendary 250,000. Unlocking everything is worth about 2,000,000 tokens. Rewards go into your `global` balance. Counting is by **distinct problem**, so repeating the same problem only counts once.
 
 ## Rating
 
-Rating 由已解出题目的难度推导：难题权重更高，极难题有软上限，整体再乘以随解题数增长的置信系数。新账号从 **1000** 开始。Rating 决定你的分段颜色、每日任务的目标难度，以及 PK 抽题的难度区间。
+Rating is derived from the difficulties of the problems you have solved: harder problems weigh more, the hardest are softly capped, and the whole figure is scaled by a confidence factor that rises with your solve count. A new account starts at **1000**. Rating determines your tier colour, the target difficulty for your daily quest, and the difficulty band for PK problems.
 
-## 统计与排行榜
+## Statistics and leaderboards
 
-| 入口 | 内容 |
+| Where | What you see |
 |---|---|
-| 首页 | 已解题数、总题数、完成百分比 |
-| 个人主页 `/users/<username>` | 所有尝试过的题按状态着色的网格 + 成就 |
-| 排行榜 `/ranklist` | 按通过题数排名，带在线圆点；支持总榜与日/周/月滚动视图 |
-| 统计图 `/charts` | 所有活跃用户的累计解题曲线，悬停看按日期分解 |
-| 提交记录 `/submissions` | 全部提交，可按用户、题目、结果筛选 |
+| Home | Solved count, total problems, and completion percentage |
+| Profile `/users/<username>` | A grid of every problem attempted, colour-coded by state, plus achievements |
+| Leaderboard `/ranklist` | Ranked by problems passed with online dots; supports all-time and rolling daily/weekly/monthly views |
+| Charts `/charts` | Cumulative solves over time for every active user; hover for a per-date breakdown |
+| Submissions `/submissions` | Every submission, filterable by user, problem, and result |
 
-相关阅读：[成就与 Token](/user/tokens.html)。
+Related: [Tokens](/user/tokens.html).
