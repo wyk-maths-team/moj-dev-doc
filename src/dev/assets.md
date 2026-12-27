@@ -1,49 +1,86 @@
 ---
 title: Asset Versioning
 icon: fingerprint
-order: 6
-description: Immutable caching under /assets/**, content-hash injection, and the two-part bundle.
+order: 7
+description: Immutable asset caching, the content-hash manifest, deployment-time injection, the two-part bundle, and common fixes.
 ---
 
 # Asset Versioning
 
 ## Why versions are required
 
-`vercel.json` sets `Cache-Control: immutable, max-age=31536000` for `/assets/**`. Every JS/CSS change must therefore change its URL (or add a content hash), or users keep receiving the old version.
+`vercel.json` marks static assets under `/assets/**` (JS, CSS, fonts, and images) with `Cache-Control: public, max-age=31536000, immutable`. Browsers and CDNs may keep those URLs for a year. Every JS or CSS change must therefore produce a different URL — otherwise users keep running the old file.
 
-## Current mechanism (content-hash injection)
+## Current mechanism: content hashes injected at deploy
 
-Source HTML **no longer** hand-writes `?v=` or `window.__BUILD_V`; versions are injected at build time:
+Source HTML is kept **clean**: it contains no hand-written `?v=` and no `window.__BUILD_V`. Versions are applied by the build.
 
-| Command | Effect |
+| Command | What it does |
 |---|---|
-| `npm run version:assets` | Recomputes an 8-character SHA-256 for every JS/CSS file and writes the manifest `lib/asset-versions.js` (including `BUILD_VERSION`) |
-| `npm run check:versions` | Verifies the manifest is fresh and that source HTML contains no leftover `?v=` / `__BUILD_V` |
-| `npm run build` | Deployment build: runs `scripts/version-assets.mjs --in-place`, injects the hash map into `bundle-loader.js`, and rewrites HTML references in the deployment workspace (source files are untouched) |
+| `npm run version:assets` | Hashes every JS/CSS file under `assets/`, writes the manifest `lib/asset-versions.js` (an 8-character SHA-256 prefix per file plus `BUILD_VERSION`). Source HTML is untouched. |
+| `npm run check:versions` | Fails if the manifest is stale or if source HTML contains leftover `?v=` / `window.__BUILD_V`. |
+| `npm run build` | The Vercel build command: runs `scripts/version-assets.mjs --in-place` in the build workspace. It injects the hash map into `assets/js/bundle-loader.js`, hashes that injected loader, adds `?v=<hash>` to every `/assets/js/...` and `/assets/css/...` reference in tracked HTML, and inserts `window.__BUILD_V='<version>'`. |
 
-> The old `tools/version-assets.mjs` path is only a thin wrapper that forwards to `scripts/version-assets.mjs`.
+Key details:
+
+- `lib/asset-versions.js` is the committed manifest (small; typically a hash line plus the version and per-file map).
+- `assets/js/bundle-loader.js` has the placeholder `var ASSET_H = /*__ASSET_HASHES__*/{};`. The deploy build replaces it with the map; the loader's own reference gets its injected hash.
+- Source files must stay clean because Git only sees real edits plus the manifest; deployment-time HTML changes are not committed.
+- The old path `tools/version-assets.mjs` is only a thin wrapper that forwards to `scripts/version-assets.mjs`.
+
+```bash
+npm run version:assets
+npm run check:versions
+```
+
+## Pre-commit hook
+
+`.githooks/pre-commit` runs the full syntax gate on every commit (`scripts/check-syntax.mjs`). If any staged file is under `assets/` or ends in `.html`, it verifies the asset manifest; when stale, it runs `npm run version:assets` and stages `lib/asset-versions.js`. If source HTML still contains `?v=` or `window.__BUILD_V`, the commit is rejected.
 
 ## Two-part bundle
 
-- `node tools/build-bundle.mjs` generates the head and body shared bundles.
-- After changing shared scripts, keep `PARTS` in `tools/build-bundle.mjs` in sync with `LISTS` in `assets/js/bundle-loader.js` and run `node tools/check-bundle-lists.mjs`.
-- For why the two parts cannot be merged, see [Frontend Conventions](/dev/frontend.html).
+Shared scripts are split by execution timing (see [Frontend Conventions](/dev/frontend.html)). The source of truth for membership is `PARTS` in `tools/build-bundle.mjs`; `LISTS` in `assets/js/bundle-loader.js` holds the raw-file list for `useBundle=false` mode.
 
-## Automation
+- **head** (14 entries): `arch-render.js` plus `core/ui.js`, `core/net.js`, `core/ban-guard.js`, `core/latex-doc.js`, `core/status-badge.js`, `core/script-panel.js`, `core/api.js`, `core/padstore.js`, `core/img.js`, `core/radial-menu.js`, `core/ban-screen.js`, `core/ban-index.js`, `core/page.js`.
+- **body** (11 entries): `auth.js`, `virtual-guard.js`, `core/preferences.js`, `core/catalog-cache.js`, `app.js`, `topbar.js`, `sidebar.js`, `core/polling.js`, `heartbeat.js`, `pk-invite-widget.js`, `pk-notify.js`.
 
-`.githooks/pre-commit` first runs the full-repository syntax gate; when `assets/` or HTML changes and the manifest is stale, it refreshes and checks it. Before committing, you can also run:
+Commands:
 
 ```bash
-npm run check:versions
-npm run check:syntax
+node tools/build-bundle.mjs            # build bundles
+node tools/build-bundle.mjs --check    # report staleness
+node tools/check-bundle-lists.mjs      # verify PARTS/LISTS parity
 ```
 
-## Asset publishing with jsDelivr
+Notes:
 
-Large assets such as statements and figures are not stored in the main repository; they are published through `wyk-math-team/static` and served by jsDelivr:
+- Do not add comment stripping or change execution order in the bundle builder; the builder intentionally keeps comments (a prior comment-stripping attempt broke template literal strings).
+- If you add or remove a shared script, update both `PARTS` and `LISTS` and run the check script.
+- Rebuild bundles before `npm run version:assets` when shared scripts change.
+
+## Static media outside the repository
+
+Large assets such as problem statements and figures are published to `wyk-math-team/static` and served from jsDelivr:
 
 ```text
 https://cdn.jsdelivr.net/gh/wyk-math-team/static@main/...
 ```
 
-Related: [Frontend Conventions](/dev/frontend.html), [Deployment](/guide/deploy.html).
+The `GITHUB_*` environment variables control uploads to that repository. These URLs are not part of the `/assets/**` manifest; when content is replaced under the same path, invalidate the jsDelivr cache or use a versioned path.
+
+## Docs site assets
+
+This docs site is a separate VuePress project deployed on Vercel. Its CSS/JS bundle names are generated by Vite/VuePress inside `src/.vuepress/dist`; the main-site asset manifest does not manage them. The docs site's `src/.vuepress/dist` and caches are ignored by Git.
+
+## Troubleshooting
+
+| Symptom | Cause / fix |
+|---|---|
+| Old JS/CSS after deploy | Manifest stale or deploy build not run; run `npm run version:assets`, commit the manifest, redeploy. |
+| Pre-commit rejects the commit | Source HTML contains `?v=` or `window.__BUILD_V`; remove them from source HTML. |
+| `bundle-loader.js missing /*__ASSET_HASHES__*/{} placeholder` | The placeholder line was edited or removed; restore `var ASSET_H = /*__ASSET_HASHES__*/{};`. |
+| `check:versions` says manifest stale | Run `npm run version:assets`; check that no ignored/local HTML is causing version mismatch. |
+| Bundle and raw files disagree | Update both `tools/build-bundle.mjs` `PARTS` and `assets/js/bundle-loader.js` `LISTS`; run `node tools/check-bundle-lists.mjs`. |
+| Local changes work but production serves old assets | Verify Vercel ran `npm run build` and that the deployment is based on the latest commit. |
+
+Related: [Frontend Conventions](/dev/frontend.html), [Deployment](/guide/deploy.html), [Testing & Checks](/dev/testing.html).

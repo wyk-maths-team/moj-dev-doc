@@ -7,6 +7,11 @@ const hostname = (process.env.DOCS_SITE_URL ?? "https://moj-dev-doc.vercel.app")
 export default hopeTheme({
   hostname,
 
+  author: {
+    name: "WYK Maths Team",
+    url: "https://moj.wyk.edu.hk",
+  },
+
   logo: "/logo.svg",
 
   repo: "wyk-maths-team/source-code",
@@ -43,6 +48,9 @@ export default hopeTheme({
   },
 
   plugins: {
+    seo: {
+      canonical: (page: { path: string }) => `${hostname}${page.path}`,
+    },
     icon: {
       assets: "fontawesome-with-brands",
     },
