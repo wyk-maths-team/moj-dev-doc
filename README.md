@@ -150,6 +150,7 @@ If the docs URL changes, update the iframe `src` in `doc.html`, redeploy the mai
 | Stale search/dev artifacts | Run `npm run docs:clean-dev`. |
 | Sitemap missing | Run `npm run docs:sitemap` or `npm run docs:build`; the file is generated and ignored by Git. |
 | Custom domain shows a TLS error | The Cloudflare proxy is enabled without a certificate covering the second-level hostname. Switch the record to DNS only or enable Total TLS. |
+| Page jumps upward to a heading while scrolling | Known `vuepress-theme-hope@2.0.0-rc.112` issue: the theme injects the deprecated router `scrollBehavior`, so active-header-links hash updates scroll the viewport. `theme.ts` sets `activeHeaderLinks: false` as a workaround; keep it disabled until the theme is upgraded to a release that migrates to `ScrollRestoration`. |
 
 ## Relationship with the main repository
 

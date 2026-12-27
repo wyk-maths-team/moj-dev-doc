@@ -48,6 +48,11 @@ export default hopeTheme({
   },
 
   plugins: {
+    // Workaround for vuepress-theme-hope 2.0.0-rc.112 on VuePress 2.0.0-rc.33:
+    // the theme still injects the deprecated router scrollBehavior, so every
+    // hash update from active-header-links scrolls the page back to the heading.
+    // Disable the scroll-spy until the theme migrates to ScrollRestoration.
+    activeHeaderLinks: false,
     seo: {
       canonical: (page: { path: string }) => `${hostname}${page.path}`,
     },
