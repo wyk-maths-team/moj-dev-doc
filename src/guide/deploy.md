@@ -57,6 +57,6 @@ vercel --prod
 | Framework Preset | Other |
 | Build Command | `npm run docs:build` |
 | Output Directory | `src/.vuepress/dist` |
-| 环境变量 | `DOCS_SITE_URL`（默认 `https://moj.wyk.edu.hk`） |
+| 环境变量 | `DOCS_SITE_URL`（默认 `https://doc.moj.wyk.edu.hk`） |
 
 部署后绑定文档域名并在 DNS 中配置即可。

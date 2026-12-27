@@ -49,7 +49,7 @@ npm run docs:build      # 输出到 src/.vuepress/dist
 1. 在 Vercel 导入本仓库；
 2. Framework Preset 选 **Other**；
 3. Build Command：`npm run docs:build`，Output Directory：`src/.vuepress/dist`；
-4. 可选环境变量 `DOCS_SITE_URL`（默认 `https://moj.wyk.edu.hk`，用于 sitemap 与 SEO）；
+4. 可选环境变量 `DOCS_SITE_URL`（默认 `https://doc.moj.wyk.edu.hk`，用于 sitemap 与 SEO）；
 5. 绑定文档域名后部署。
 
 ## 与主仓库的关系

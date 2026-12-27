@@ -2,7 +2,7 @@ import { defineUserConfig } from "vuepress";
 import { viteBundler } from "@vuepress/bundler-vite";
 import theme from "./theme.js";
 
-const siteUrl = (process.env.DOCS_SITE_URL ?? "https://moj.wyk.edu.hk").replace(/\/$/, "");
+const siteUrl = (process.env.DOCS_SITE_URL ?? "https://doc.moj.wyk.edu.hk").replace(/\/$/, "");
 const siteDescription =
   "WYK Maths Team（MOJ）在线评测平台文档：用户手册、开发文档与运维指南。";
 const base = (process.env.BASE as "/" | `/${string}/` | undefined) ?? "/";

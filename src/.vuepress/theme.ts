@@ -2,7 +2,7 @@ import { hopeTheme } from "vuepress-theme-hope";
 import navbar from "./navbar.js";
 import sidebar from "./sidebar.js";
 
-const hostname = (process.env.DOCS_SITE_URL ?? "https://moj.wyk.edu.hk").replace(/\/$/, "");
+const hostname = (process.env.DOCS_SITE_URL ?? "https://doc.moj.wyk.edu.hk").replace(/\/$/, "");
 
 export default hopeTheme({
   hostname,
